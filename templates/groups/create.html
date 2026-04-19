@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Armar Parche — MoodParty{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card-mp p-4 p-md-5">
+        <div class="mb-4">
+          <p class="small text-secondary mb-1">Parche para el evento:</p>
+          <h5 style="color:#db2777;">🎉 {{ evento.title }}</h5>
+          <hr style="border-color:#2d2d50;">
+          <h2 class="fw-bold" style="color:#e2e2f0;">
+            <i class="bi bi-people-fill me-2" style="color:#7c3aed;"></i>Armar un parche
+          </h2>
+          <p class="text-secondary small">
+            Crea un grupo para ir con otras personas a este evento. ¡La rumba es mejor en compañía!
+          </p>
+        </div>
+
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% for field in form %}
+          <div class="mb-3">
+            <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+            <div class="text-danger small mt-1"><i class="bi bi-exclamation-circle me-1"></i>{{ error }}</div>
+            {% endfor %}
+          </div>
+          {% endfor %}
+
+          <div class="d-flex gap-2 mt-4">
+            <button type="submit" class="btn btn-mp-primary px-4">
+              <i class="bi bi-people me-1"></i>Crear parche
+            </button>
+            <a href="{% url 'events:detail' evento.pk %}" class="btn btn-mp-outline">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

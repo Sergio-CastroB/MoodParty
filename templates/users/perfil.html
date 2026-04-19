@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Mi Perfil — MoodParty{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <!-- Info perfil -->
+    <div class="col-lg-4">
+      <div class="card-mp p-4 text-center">
+        <!-- Avatar -->
+        {% if profile.foto_perfil %}
+        <img src="{{ profile.foto_perfil.url }}" alt="Foto de perfil"
+             class="rounded-circle mb-3" style="width:100px;height:100px;object-fit:cover;">
+        {% else %}
+        <div class="mx-auto mb-3" style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#db2777);display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:bold;color:#fff;">
+          {{ user.username|first|upper }}
+        </div>
+        {% endif %}
+        <h4 class="fw-bold mb-1" style="color:#e2e2f0;">{{ user.get_full_name|default:user.username }}</h4>
+        <p class="small" style="color:#db2777;">@{{ user.username }}</p>
+        {% if profile.ciudad %}
+        <p class="small text-secondary"><i class="bi bi-geo-alt me-1"></i>{{ profile.ciudad }}</p>
+        {% endif %}
+        <span class="badge" style="background:#4c1d95;color:#e9d5ff;">{{ profile.get_rol_display }}</span>
+        {% if profile.bio %}
+        <p class="mt-3 small text-secondary">{{ profile.bio }}</p>
+        {% endif %}
+        <a href="{% url 'users:editar_perfil' %}" class="btn btn-mp-outline w-100 mt-3">
+          <i class="bi bi-pencil me-1"></i>Editar perfil
+        </a>
+      </div>
+    </div>
+
+    <!-- Actividad -->
+    <div class="col-lg-8">
+      <!-- Eventos creados -->
+      <div class="card-mp p-4 mb-4">
+        <h5 class="fw-bold mb-3" style="color:#c4b5fd;">
+          <i class="bi bi-calendar-plus me-2"></i>Mis eventos creados
+        </h5>
+        {% if eventos_creados %}
+        <div class="d-flex flex-column gap-2">
+          {% for evento in eventos_creados %}
+          <div class="d-flex justify-content-between align-items-center p-2 rounded-3" style="background:#12122a;">
+            <div>
+              <a href="{% url 'events:detail' evento.pk %}" class="fw-semibold text-decoration-none" style="color:#e2e2f0;">{{ evento.title }}</a>
+              <p class="small text-secondary mb-0">{{ evento.date|date:"d M Y" }} · {{ evento.location }}</p>
+            </div>
+            <span class="mood-badge mood-{{ evento.mood }}">{{ evento.get_mood_display }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-secondary small">Aún no has creado ningún evento.
+          <a href="{% url 'events:create' %}" style="color:#c4b5fd;">¡Crea uno!</a>
+        </p>
+        {% endif %}
+      </div>
+
+      <!-- Parches creados -->
+      <div class="card-mp p-4">
+        <h5 class="fw-bold mb-3" style="color:#c4b5fd;">
+          <i class="bi bi-people me-2"></i>Mis parches creados
+        </h5>
+        {% if parches_creados %}
+        <div class="d-flex flex-column gap-2">
+          {% for parche in parches_creados %}
+          <div class="d-flex justify-content-between align-items-center p-2 rounded-3" style="background:#12122a;">
+            <div>
+              <a href="{% url 'groups:detail' parche.pk %}" class="fw-semibold text-decoration-none" style="color:#e2e2f0;">{{ parche.name }}</a>
+              <p class="small text-secondary mb-0">Para: {{ parche.event.title }}</p>
+            </div>
+            <small style="color:#6b6b9a;">{{ parche.member_count }} miembro{{ parche.member_count|pluralize }}</small>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-secondary small">Aún no has armado ningún parche.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
