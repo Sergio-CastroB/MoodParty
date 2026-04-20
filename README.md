@@ -93,6 +93,3 @@ El panel de administración está en: http://127.0.0.1:8000/admin
 - Creación de grupos "parches" para asistir a eventos
 - Panel de administración
 
----
-
-*Proyecto académico — Universidad de San Buenaventura, 2026*
