@@ -1,6 +1,6 @@
 # 🎉 MoodParty
 
-Proyecto universitario desarrollado para la materia **Fundamentos de Proyectos de Tecnología** en la Universidad de San Buenaventura.
+Proyecto universitario de desarrollado
 
 **Integrantes:**
 - Sergio Castro
