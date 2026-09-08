@@ -97,3 +97,6 @@ El panel de administración está en: http://127.0.0.1:8000/admin
 
 <img width="2320" height="960" alt="image" src="https://github.com/user-attachments/assets/edb9fd72-fce9-49b4-9ac7-4c5fc089c347" />
 
+<img width="2400" height="1400" alt="image" src="https://github.com/user-attachments/assets/9c159472-4fd3-4649-9ca1-21cc2ff498cd" />
+
+
