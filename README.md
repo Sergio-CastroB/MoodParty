@@ -93,3 +93,7 @@ El panel de administración está en: http://127.0.0.1:8000/admin
 - Creación de grupos "parches" para asistir a eventos
 - Panel de administración
 
+
+
+<img width="2320" height="960" alt="image" src="https://github.com/user-attachments/assets/edb9fd72-fce9-49b4-9ac7-4c5fc089c347" />
+
